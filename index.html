@@ -336,6 +336,7 @@
   </header>
 
   <main id="contenu">
+    <!-- Prévisualisation interactive du site Cuisine Aide-mémoire. -->
     <!--
       Pour ajouter une rubrique :
       1. Dupliquez une section class="page" en changeant son id et son data-title.
@@ -415,18 +416,17 @@
     (() => {
       const pages = Array.from(document.querySelectorAll('.page'));
       const links = Array.from(document.querySelectorAll('.nav-link'));
+      const internalLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
       const defaultRoute = 'pain-complet';
 
-      function showPage() {
-        let route = window.location.hash.slice(1) || defaultRoute;
-        const requestedPage = document.getElementById(route);
+      function showPage(requestedRoute) {
+        let route = requestedRoute || window.location.hash.slice(1) || defaultRoute;
+        let activePage = document.getElementById(route);
 
-        if (!requestedPage || !requestedPage.classList.contains('page')) {
+        if (!activePage || !activePage.classList.contains('page')) {
           route = defaultRoute;
-          window.history.replaceState(null, '', '#' + defaultRoute);
+          activePage = document.getElementById(defaultRoute);
         }
-
-        const activePage = document.getElementById(route);
 
         pages.forEach((page) => {
           const isActive = page === activePage;
@@ -443,10 +443,30 @@
         });
 
         document.title = activePage.dataset.title + ' · Cuisine Aide-mémoire';
-        window.scrollTo({ top: 0, behavior: 'auto' });
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } catch {
+          // Le défilement peut être désactivé dans certains aperçus intégrés.
+        }
       }
 
-      window.addEventListener('hashchange', showPage);
+      internalLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const route = link.dataset.route || link.getAttribute('href').slice(1);
+          showPage(route);
+
+          try {
+            window.history.pushState(null, '', '#' + route);
+          } catch {
+            // L’adresse reste inchangée si l’aperçu intégré bloque l’historique.
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', () => showPage());
+      window.addEventListener('popstate', () => showPage());
       showPage();
     })();
   </script>
