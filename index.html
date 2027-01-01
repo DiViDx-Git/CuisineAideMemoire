@@ -162,6 +162,7 @@
     }
 
     .subtitle { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.1rem); }
+    .page-text { max-width: 620px; margin-bottom: 0; color: var(--muted); }
 
     .content-card {
       margin-top: 20px;
@@ -269,8 +270,8 @@
       .site-header { width: min(100% - 28px, 1080px); padding-top: 18px; flex-direction: column; align-items: stretch; gap: 18px; }
       .brand { align-self: flex-start; }
       .main-nav { width: 100%; margin-left: 0; }
-      .nav-list { display: grid; grid-template-columns: 1fr 1fr; }
-      .nav-link { justify-content: center; padding: 10px; text-align: center; font-size: .82rem; }
+      .nav-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .nav-link { justify-content: flex-start; padding: 10px 14px; text-align: left; font-size: .86rem; }
       main { width: min(100% - 24px, 880px); margin-top: 22px; margin-bottom: 38px; }
       .hero, .content-card { border-radius: 19px; }
       .hero-icon { margin-bottom: 20px; }
@@ -279,8 +280,7 @@
     }
 
     @media (max-width: 390px) {
-      .nav-link { gap: 6px; font-size: .76rem; }
-      .nav-link svg { display: none; }
+      .nav-link { gap: 8px; font-size: .8rem; }
       .ingredients li { gap: 12px; font-size: .92rem; }
       .program-banner { align-items: flex-start; flex-wrap: wrap; }
       .program-banner .duration { width: 100%; justify-content: flex-start; padding-left: 42px; }
@@ -329,6 +329,12 @@
           <a class="nav-link" data-route="programmes-moulinex" href="#programmes-moulinex">
             <svg aria-hidden="true"><use href="#icon-book"></use></svg>
             <span>Programmes Moulinex</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-route="moulinex-dolci" href="#moulinex-dolci">
+            <svg aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span>Moulinex Dolci</span>
           </a>
         </li>
       </ul>
@@ -400,6 +406,23 @@
         </ol>
         <a class="source-link" href="https://www.moulinex.fr/p/pain-et-delice-1kg/7211002289" target="_blank" rel="noopener noreferrer">
           Voir la page officielle Moulinex
+          <svg aria-hidden="true"><use href="#icon-external"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="page" id="moulinex-dolci" data-title="Moulinex Dolci" aria-labelledby="titre-dolci">
+      <header class="hero">
+        <div class="hero-icon"><svg aria-hidden="true"><use href="#icon-book"></use></svg></div>
+        <p class="eyebrow">Moulinex · Catalogue de recettes</p>
+        <h1 id="titre-dolci">Moulinex Dolci</h1>
+        <p class="subtitle">Toutes les recettes Moulinex à retrouver sur le site officiel.</p>
+      </header>
+      <div class="content-card">
+        <h2>Toutes les recettes Moulinex</h2>
+        <p class="page-text">Consultez le catalogue complet des recettes proposé par Moulinex.</p>
+        <a class="source-link" href="https://www.moulinex.fr/recette/liste?sort=score:DESC&amp;facets=domain:33%203D%2027%202B%202F%204B%2004%203F%2027%2037%204B%2043%2041%2001%2011%2001%209F%20FF%2001%208F%2010%2000%C2%A4%C2%A4PRO_ICE%C2%A4%C2%A4Glaces%20maison&amp;query=" target="_blank" rel="noopener noreferrer">
+          Voir toutes les recettes Moulinex
           <svg aria-hidden="true"><use href="#icon-external"></use></svg>
         </a>
       </div>
