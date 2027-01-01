@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aide-mémoire de cuisine : recettes pour machine à pain et programmes Moulinex Pain & Délices.">
+  <meta name="theme-color" content="#121713">
+  <title>Cuisine Aide-mémoire</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #121713;
+      --surface: #1b231d;
+      --surface-raised: #222c24;
+      --text: #f2f0e8;
+      --muted: #b7bdb4;
+      --accent: #e0b86a;
+      --accent-soft: #f2d59d;
+      --sage: #9eb79b;
+      --border: #354237;
+      --shadow: 0 18px 50px rgb(0 0 0 / 22%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 8% 0%, rgb(158 183 155 / 10%), transparent 28rem),
+        radial-gradient(circle at 95% 28%, rgb(224 184 106 / 8%), transparent 25rem),
+        var(--background);
+    }
+
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .site-header {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid rgb(183 189 180 / 16%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand-mark svg { width: 27px; height: 27px; }
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; letter-spacing: .01em; }
+    .brand-copy small { margin-top: 5px; color: var(--muted); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    .main-nav { margin-left: auto; }
+    .nav-list { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; }
+
+    .nav-link {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 650;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .nav-link svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .nav-link:hover { color: var(--text); background: rgb(255 255 255 / 4%); }
+    .nav-link[aria-current="page"] { color: var(--accent-soft); background: var(--surface-raised); border-color: var(--border); }
+
+    main {
+      width: min(880px, calc(100% - 40px));
+      margin: 42px auto 64px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; animation: appear 220ms ease-out; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 52px);
+      background: linear-gradient(135deg, #243027, #1a211c 72%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -110px;
+      border: 1px solid rgb(224 184 106 / 20%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgb(224 184 106 / 3%), 0 0 0 72px rgb(224 184 106 / 3%);
+    }
+
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      color: var(--accent);
+      background: rgb(224 184 106 / 9%);
+      border: 1px solid rgb(224 184 106 / 25%);
+      border-radius: 16px;
+    }
+
+    .hero-icon svg { width: 31px; height: 31px; }
+    .eyebrow { margin: 0 0 10px; color: var(--sage); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      max-width: 680px;
+      margin-bottom: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+
+    .subtitle { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.1rem); }
+
+    .content-card {
+      margin-top: 20px;
+      padding: clamp(22px, 5vw, 38px);
+      background: rgb(27 35 29 / 94%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .content-card h2::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+    .ingredients { list-style: none; padding: 0; margin: 0; }
+    .ingredients li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgb(183 189 180 / 13%); }
+    .ingredients li:last-child { border-bottom: 0; }
+    .quantity { color: var(--accent-soft); font-weight: 750; text-align: right; white-space: nowrap; }
+
+    .program-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      padding: 18px;
+      background: rgb(224 184 106 / 8%);
+      border: 1px solid rgb(224 184 106 / 25%);
+      border-radius: 16px;
+    }
+
+    .program-banner > svg { width: 28px; height: 28px; color: var(--accent); flex-shrink: 0; }
+    .program-banner div { display: grid; flex: 1; }
+    .program-banner small { color: var(--muted); font-size: .76rem; }
+    .program-banner strong { color: var(--accent-soft); }
+    .duration { display: inline-flex; align-items: center; justify-content: center; color: var(--accent-soft); font-size: .86rem; font-weight: 750; white-space: nowrap; }
+
+    .program-list { list-style: none; padding: 0; margin: 0; counter-reset: program; }
+    .program-list li {
+      counter-increment: program;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 13px;
+      min-height: 64px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgb(183 189 180 / 13%);
+    }
+    .program-list li:last-child { border-bottom: 0; }
+    .program-list li::before {
+      content: counter(program, decimal-leading-zero);
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--sage);
+      background: rgb(158 183 155 / 8%);
+      border: 1px solid rgb(158 183 155 / 20%);
+      border-radius: 11px;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+    .program-list strong { font-size: .96rem; font-weight: 600; }
+    .program-list .duration { padding-left: 8px; }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      margin-top: 24px;
+      padding: 11px 15px;
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 650;
+      border: 1px solid rgb(224 184 106 / 28%);
+      border-radius: 12px;
+    }
+    .source-link:hover { background: rgb(224 184 106 / 8%); }
+    .source-link svg { width: 17px; height: 17px; }
+
+    .site-footer {
+      width: min(880px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      border-top: 1px solid rgb(183 189 180 / 16%);
+      font-size: .82rem;
+    }
+    .site-footer svg { width: 19px; height: 19px; color: var(--accent); }
+    .site-footer span:last-child { margin-left: auto; text-align: right; }
+
+    @media (max-width: 700px) {
+      .site-header { width: min(100% - 28px, 1080px); padding-top: 18px; flex-direction: column; align-items: stretch; gap: 18px; }
+      .brand { align-self: flex-start; }
+      .main-nav { width: 100%; margin-left: 0; }
+      .nav-list { display: grid; grid-template-columns: 1fr 1fr; }
+      .nav-link { justify-content: center; padding: 10px; text-align: center; font-size: .82rem; }
+      main { width: min(100% - 24px, 880px); margin-top: 22px; margin-bottom: 38px; }
+      .hero, .content-card { border-radius: 19px; }
+      .hero-icon { margin-bottom: 20px; }
+      .site-footer { width: min(100% - 28px, 880px); align-items: flex-start; flex-wrap: wrap; }
+      .site-footer span:last-child { width: 100%; margin-left: 29px; text-align: left; }
+    }
+
+    @media (max-width: 390px) {
+      .nav-link { gap: 6px; font-size: .76rem; }
+      .nav-link svg { display: none; }
+      .ingredients li { gap: 12px; font-size: .92rem; }
+      .program-banner { align-items: flex-start; flex-wrap: wrap; }
+      .program-banner .duration { width: 100%; justify-content: flex-start; padding-left: 42px; }
+      .program-list li { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+      .program-list .duration { grid-column: 2; justify-content: flex-start; padding: 0; color: var(--muted); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-wheat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22V8"/><path d="M12 8C8 8 6 5 6 2c4 0 6 2 6 6Z"/><path d="M12 8c4 0 6-3 6-6-4 0-6 2-6 6Z"/>
+      <path d="M12 13c-4 0-6-3-6-6 4 0 6 2 6 6Z"/><path d="M12 13c4 0 6-3 6-6-4 0-6 2-6 6Z"/>
+      <path d="M12 18c-4 0-6-3-6-6 4 0 6 2 6 6Z"/><path d="M12 18c4 0 6-3 6-6-4 0-6 2-6 6Z"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8 7h8M8 11h6"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#pain-complet" aria-label="Cuisine Aide-mémoire, retour au pain complet">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-wheat"></use></svg></span>
+      <span class="brand-copy"><strong>Cuisine</strong><small>Aide-mémoire</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" data-route="pain-complet" href="#pain-complet">
+            <svg aria-hidden="true"><use href="#icon-wheat"></use></svg>
+            <span>Pain complet · 750 g</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-route="programmes-moulinex" href="#programmes-moulinex">
+            <svg aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span>Programmes Moulinex</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!--
+      Pour ajouter une rubrique :
+      1. Dupliquez une section class="page" en changeant son id et son data-title.
+      2. Ajoutez un lien class="nav-link" avec le même identifiant dans href et data-route.
+    -->
+    <section class="page" id="pain-complet" data-title="Pain complet machine 750 g" aria-labelledby="titre-pain">
+      <header class="hero">
+        <div class="hero-icon"><svg aria-hidden="true"><use href="#icon-wheat"></use></svg></div>
+        <p class="eyebrow">Machine à pain · Recette de base</p>
+        <h1 id="titre-pain">Pain complet machine 750 g</h1>
+        <p class="subtitle">Les ingrédients et le programme à retenir pour préparer un pain complet de 750 g.</p>
+      </header>
+      <div class="content-card">
+        <h2>Ingrédients</h2>
+        <ul class="ingredients">
+          <li><span>Eau</span><span class="quantity">270 ml</span></li>
+          <li><span>Huile</span><span class="quantity">2 c. à soupe</span></li>
+          <li><span>Sel</span><span class="quantity">1,5 c. à café</span></li>
+          <li><span>Sucre</span><span class="quantity">2 c. à café</span></li>
+          <li><span>Farine</span><span class="quantity">450 g</span></li>
+          <li><span>Levure de boulangerie</span><span class="quantity">1 c. à café</span></li>
+        </ul>
+        <div class="program-banner">
+          <svg aria-hidden="true"><use href="#icon-clock"></use></svg>
+          <div><small>Programme à sélectionner</small><strong>Programme 8 · Pain complet</strong></div>
+          <span class="duration">2 h 20</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="programmes-moulinex" data-title="Programmes Moulinex Pain & Délices" aria-labelledby="titre-programmes">
+      <header class="hero">
+        <div class="hero-icon"><svg aria-hidden="true"><use href="#icon-book"></use></svg></div>
+        <p class="eyebrow">Moulinex · Pain &amp; Délices</p>
+        <h1 id="titre-programmes">Programmes de la machine à pain</h1>
+        <p class="subtitle">Les 20 programmes du modèle Moulinex Pain &amp; Délices, avec leur durée indicative.</p>
+      </header>
+      <div class="content-card">
+        <h2>Les 20 programmes</h2>
+        <ol class="program-list">
+          <li><strong>Pain sans gluten salé</strong><span class="duration">2 h 00</span></li>
+          <li><strong>Pain sans gluten sucré</strong><span class="duration">2 h 00</span></li>
+          <li><strong>Gâteau sans gluten</strong><span class="duration">2 h 00</span></li>
+          <li><strong>Pain classique</strong><span class="duration">3 h 02</span></li>
+          <li><strong>Pain classique rapide</strong><span class="duration">1 h 30</span></li>
+          <li><strong>Pain français</strong><span class="duration">2 h 10</span></li>
+          <li><strong>Pain sucré</strong><span class="duration">2 h 00</span></li>
+          <li><strong>Pain complet</strong><span class="duration">2 h 20</span></li>
+          <li><strong>Pain complet rapide</strong><span class="duration">1 h 50</span></li>
+          <li><strong>Pain au seigle</strong><span class="duration">2 h 20</span></li>
+          <li><strong>Pâte fermentée / Pâte à pizza</strong><span class="duration">2 h 10</span></li>
+          <li><strong>Pâtes fraîches</strong><span class="duration">1 h 40</span></li>
+          <li><strong>Gâteau aux amandes</strong><span class="duration">1 h 30</span></li>
+          <li><strong>Pâte levée · cuisson uniquement</strong><span class="duration">1 h 15</span></li>
+          <li><strong>Porridge</strong><span class="duration">1 h 00</span></li>
+          <li><strong>Céréales</strong><span class="duration">1 h 15</span></li>
+          <li><strong>Confiture</strong><span class="duration">1 h 00</span></li>
+          <li><strong>Yaourt</strong><span class="duration">1 h 15</span></li>
+          <li><strong>Yaourt à boire</strong><span class="duration">1 h 15</span></li>
+          <li><strong>Fromage frais</strong><span class="duration">1 h 15</span></li>
+        </ol>
+        <a class="source-link" href="https://www.moulinex.fr/p/pain-et-delice-1kg/7211002289" target="_blank" rel="noopener noreferrer">
+          Voir la page officielle Moulinex
+          <svg aria-hidden="true"><use href="#icon-external"></use></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg aria-hidden="true"><use href="#icon-wheat"></use></svg>
+    <strong>Cuisine Aide-mémoire</strong>
+    <span>Des recettes simples, toujours à portée de main.</span>
+  </footer>
+
+  <script>
+    (() => {
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const defaultRoute = 'pain-complet';
+
+      function showPage() {
+        let route = window.location.hash.slice(1) || defaultRoute;
+        const requestedPage = document.getElementById(route);
+
+        if (!requestedPage || !requestedPage.classList.contains('page')) {
+          route = defaultRoute;
+          window.history.replaceState(null, '', '#' + defaultRoute);
+        }
+
+        const activePage = document.getElementById(route);
+
+        pages.forEach((page) => {
+          const isActive = page === activePage;
+          page.classList.toggle('active', isActive);
+          page.setAttribute('aria-hidden', String(!isActive));
+        });
+
+        links.forEach((link) => {
+          if (link.dataset.route === route) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        document.title = activePage.dataset.title + ' · Cuisine Aide-mémoire';
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      window.addEventListener('hashchange', showPage);
+      showPage();
+    })();
+  </script>
+</body>
+</html>
